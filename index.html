@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vote for Mohammad</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      text-align: center;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(to bottom, #004d00, #001a00);
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      background: #013220;
+      max-width: 95%;
+      margin: 15px auto;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(0, 255, 0, 0.7), 
+                  0 0 40px rgba(255, 215, 0, 0.5);
+      border: 2px solid gold;
+    }
+    img {
+      max-width: 100%;
+      border-radius: 15px;
+      margin-bottom: 15px;
+      border: 2px solid #fff;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+    }
+    h2 {
+      color: gold;
+      font-size: 22px;
+    }
+    p {
+      font-size: 18px;
+      margin: 8px 0;
+    }
+    input {
+      padding: 12px;
+      width: 90%;
+      margin: 12px 0;
+      border: 2px solid gold;
+      border-radius: 10px;
+      font-size: 16px;
+      text-align: center;
+    }
+    button {
+      background: gold;
+      color: #013220;
+      padding: 14px 25px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #ffcc00;
+      transform: scale(1.05);
+      box-shadow: 0 0 15px gold;
+    }
+    #votes {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #00ff00;
+      font-size: 18px;
+    }
+    .ad-box {
+      margin: 10px 0;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🔝 Top Ad -->
+  <div class="ad-box">
+    <script type="text/javascript">
+      atOptions = {
+        'key' : '55e01d264cdde9f171f014c6d6d24aae',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script type="text/javascript" src="//www.highperformanceformat.com/55e01d264cdde9f171f014c6d6d24aae/invoke.js"></script>
+  </div>
+
+  <div class="container">
+    <!-- Top Image -->
+    <img src="love-mohammad.jpg" alt="Love Mohammad">
+
+    <!-- Messages -->
+    <h2>Vote for Hajart Mohammad SAW</h2>
+    <p>I Love Mohammad</p>
+    <p>आई लव मोहम्मद</p>
+
+    <!-- Input Box -->
+    <input type="text" id="name" placeholder="अपना नाम लिखें">
+
+    <!-- Vote Button -->
+    <button onclick="voteNow()">🕌 Vote</button>
+
+    <!-- Total Vote Count -->
+    <div id="votes">Total Votes: 0</div>
+  </div>
+
+  <!-- 🔻 Bottom Ad -->
+  <div class="ad-box">
+    <script type="text/javascript">
+      atOptions = {
+        'key' : '55e01d264cdde9f171f014c6d6d24aae',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script type="text/javascript" src="//www.highperformanceformat.com/55e01d264cdde9f171f014c6d6d24aae/invoke.js"></script>
+  </div>
+
+  <script>
+    // Total votes saved in localStorage
+    let totalVotes = localStorage.getItem("voteCount") 
+                     ? parseInt(localStorage.getItem("voteCount")) 
+                     : 0;
+    document.getElementById("votes").innerText = "Total Votes: " + totalVotes;
+
+    function voteNow() {
+      let name = document.getElementById("name").value.trim();
+      if (name === "") {
+        alert("कृपया वोट देने से पहले अपना नाम लिखें!");
+        return;
+      }
+
+      // Increase and save votes
+      totalVotes++;
+      localStorage.setItem("voteCount", totalVotes);
+      document.getElementById("votes").innerText = "Total Votes: " + totalVotes;
+
+      // WhatsApp Share
+      let message = "🕌 " + name + " Loves Mohammad ❤️\n\n" +
+                    "📊 Total Votes: " + totalVotes + 
+                    "\n\nVote here 👉 [Your Website Link]";
+      let whatsappUrl = "https://wa.me/?text=" + encodeURIComponent(message);
+      window.open(whatsappUrl, "_blank");
+    }
+  </script>
+</body>
+</html>
